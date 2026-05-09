@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil Subbagian Keuangan, Umum, dan Logistik KPU Kabupaten Ogan Komering Ilir.">
+  <title>Subbagian Keuangan, Umum, dan Logistik | Sekretariat KPU Kabupaten OKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #cc0000;
+      --red-dark: #960000;
+      --navy: #1a2a4a;
+      --navy-soft: #243a62;
+      --gold: #c8a951;
+      --ink: #172033;
+      --muted: #637083;
+      --line: #dfe4ec;
+      --surface: #ffffff;
+      --soft: #f5f7fb;
+      --shadow: 0 18px 45px rgba(26, 42, 74, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      background: var(--navy);
+      border-radius: var(--radius);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(223, 228, 236, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), var(--navy));
+      box-shadow: 0 8px 20px rgba(204, 0, 0, 0.22);
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 46vw;
+    }
+
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 78px;
+      display: none;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links.is-open {
+      display: grid;
+    }
+
+    .nav-links a {
+      padding: 0.8rem 0.9rem;
+      border-radius: 6px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--red);
+      background: #fff4f4;
+      outline: none;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section:nth-of-type(even) {
+      background: var(--soft);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      padding: 84px 0 64px;
+      color: #fff;
+      background:
+        linear-gradient(105deg, rgba(26, 42, 74, 0.96), rgba(26, 42, 74, 0.84) 48%, rgba(204, 0, 0, 0.84)),
+        linear-gradient(0deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--red), #fff, var(--gold));
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      margin: 0 0 1rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.11);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(2.1rem, 7vw, 4.8rem);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .hero h1 span {
+      display: block;
+      margin-top: 0.7rem;
+      color: #ffe8e8;
+      font-size: clamp(1.15rem, 3.4vw, 2rem);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 1.35rem 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 46px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .button-primary {
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .button-secondary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-emblem {
+      width: min(260px, 70vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
+    }
+
+    .emblem-inner {
+      width: 74%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--navy);
+      background: #fff;
+      border: 8px solid var(--gold);
+      font-weight: 800;
+    }
+
+    .emblem-inner svg {
+      width: 72px;
+      margin: 0 auto 0.55rem;
+      color: var(--red);
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading p {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.55rem;
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.75rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--navy);
+      letter-spacing: 0;
+    }
+
+    .vision-grid,
+    .duties-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel,
+    .duty,
+    .person-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(26, 42, 74, 0.07);
+    }
+
+    .panel {
+      padding: 1.3rem;
+      border-top: 4px solid var(--red);
+    }
+
+    .panel p,
+    .duty p {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+    }
+
+    .mission-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .mission-list li + li {
+      margin-top: 0.45rem;
+    }
+
+    .org-wrap {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .leader-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .people-group {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .group-title {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: 0.45rem;
+      margin: 0 auto;
+      padding: 0.4rem 0.72rem;
+      border-radius: 999px;
+      color: var(--navy);
+      background: #fff5da;
+      border: 1px solid rgba(200, 169, 81, 0.42);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .people-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .person-card {
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .person-card.leader {
+      width: min(100%, 360px);
+      border-color: rgba(204, 0, 0, 0.25);
+      box-shadow: 0 18px 45px rgba(204, 0, 0, 0.12);
+    }
+
+    .avatar {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 0.85rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--red));
+      border: 4px solid #fff;
+      box-shadow: 0 10px 24px rgba(26, 42, 74, 0.18);
+      font-weight: 800;
+      font-size: 1.18rem;
+    }
+
+    .person-card h3 {
+      font-size: 1rem;
+    }
+
+    .role {
+      display: inline-flex;
+      margin-top: 0.6rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      color: var(--red-dark);
+      background: #fff0f0;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .connector {
+      width: 2px;
+      height: 28px;
+      margin: 0 auto;
+      background: var(--line);
+    }
+
+    .duty {
+      padding: 1.1rem;
+    }
+
+    .duty-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 0.9rem;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .footer {
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .footer strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .footer p {
+      margin: 0.4rem 0 0;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 1rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 760px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links,
+      .nav-links.is-open {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .nav-links a {
+        padding: 0.55rem 0.72rem;
+      }
+
+      .hero {
+        padding: 108px 0 86px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) 300px;
+      }
+
+      .vision-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+
+      .duties-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+
+      .footer-bottom {
+        text-align: right;
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" aria-label="Navigasi utama">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="Ikon gedung pemerintahan">
+            <path d="M3 21h18M5 21V9h14v12M4 9l8-5 8 5M8 12v6M12 12v6M16 12v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Sekretariat KPU Kabupaten OKI</strong>
+          <span>Keuangan, Umum, dan Logistik</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#visi-misi">Visi & Misi</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#tugas">Tugas</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Sekretariat Komisi Pemilihan Umum Kabupaten Ogan Komering Ilir</p>
+          <h1>
+            Subbagian Keuangan, Umum, dan Logistik
+            <span>Sekretariat KPU Kabupaten OKI, Sumatera Selatan</span>
+          </h1>
+          <p>
+            Mendukung tata kelola kelembagaan pemilu melalui administrasi keuangan yang akuntabel,
+            layanan umum yang tertib, serta pengelolaan logistik yang transparan dan tepat waktu.
+          </p>
+          <div class="hero-actions" aria-label="Tautan bagian utama">
+            <a class="button button-primary" href="#struktur">Lihat Struktur</a>
+            <a class="button button-secondary" href="#tugas">Tugas & Fungsi</a>
+          </div>
+        </div>
+
+        <div class="hero-emblem reveal" aria-label="Placeholder logo KPU">
+          <div class="emblem-inner">
+            <div>
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6l21 12v18c0 11.3-8.8 18.2-21 22-12.2-3.8-21-10.7-21-22V18L32 6z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M23 32l6 6 13-15" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              KPU<br>OKI
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visi-misi" aria-labelledby="visi-misi-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Arah Kerja</p>
+          <h2 id="visi-misi-title">Visi & Misi</h2>
+          <p>Komitmen pelayanan internal yang mendukung penyelenggaraan pemilu secara profesional, tertib, dan dapat dipertanggungjawabkan.</p>
+        </div>
+
+        <div class="vision-grid">
+          <article class="panel reveal">
+            <h3>Visi</h3>
+            <p>
+              Menjadi subbagian pendukung kelembagaan yang unggul dalam pengelolaan keuangan,
+              administrasi umum, aset, dan logistik pemilu secara akuntabel, responsif, dan berintegritas.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Misi</h3>
+            <ul class="mission-list">
+              <li>Menyelenggarakan administrasi keuangan dan pelaporan anggaran secara tepat, tertib, dan transparan.</li>
+              <li>Memberikan dukungan layanan umum yang cepat, rapi, dan sesuai kebutuhan organisasi.</li>
+              <li>Mengelola pengadaan, distribusi, inventaris, dan pemeliharaan aset secara efisien.</li>
+              <li>Mendukung kesiapan logistik pemilu dengan prinsip tepat jumlah, tepat mutu, tepat sasaran, dan tepat waktu.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="struktur" aria-labelledby="struktur-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Tim Subbagian</p>
+          <h2 id="struktur-title">Struktur Organisasi</h2>
+          <p>Susunan keanggotaan pada Subbagian Keuangan, Umum, dan Logistik Sekretariat KPU Kabupaten OKI.</p>
+        </div>
+
+        <div class="org-wrap">
+          <div class="leader-row reveal">
+            <article class="person-card leader">
+              <div class="avatar" aria-hidden="true">ET</div>
+              <h3>Emi Trisnawati, S.I.Kom., M.IP</h3>
+              <span class="role">Kepala Subbagian</span>
+            </article>
+          </div>
+
+          <div class="connector" aria-hidden="true"></div>
+
+          <div class="people-group reveal">
+            <div class="group-title">Pelaksana</div>
+            <div class="people-grid">
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">S</div>
+                <h3>Sutriningsih, A.Md</h3>
+                <span class="role">Staff / Pelaksana</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">IA</div>
+                <h3>Idham Atta Amrullah, S.Kom.</h3>
+                <span class="role">Staff / Pelaksana</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">S</div>
+                <h3>Suparsih</h3>
+                <span class="role">Staff / Pelaksana</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="people-group reveal">
+            <div class="group-title">PPPK</div>
+            <div class="people-grid">
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">S</div>
+                <h3>Sutomo, S.Pd</h3>
+                <span class="role">PPPK</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">IM</div>
+                <h3>Indah Mayasari, S.P.</h3>
+                <span class="role">PPPK</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">M</div>
+                <h3>Maharani, S.E.</h3>
+                <span class="role">PPPK</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">R</div>
+                <h3>Riskaliasari</h3>
+                <span class="role">PPPK</span>
+              </article>
+              <article class="person-card">
+                <div class="avatar" aria-hidden="true">DE</div>
+                <h3>Dahlia Elisah</h3>
+                <span class="role">PPPK</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tugas" aria-labelledby="tugas-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Ruang Lingkup</p>
+          <h2 id="tugas-title">Tugas & Fungsi</h2>
+          <p>Subbagian ini memastikan kebutuhan operasional, administrasi, dan logistik lembaga berjalan tertib untuk mendukung pelayanan pemilu.</p>
+        </div>
+
+        <div class="duties-grid">
+          <article class="duty reveal">
+            <div class="duty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M6 7v12h12V7M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Keuangan</h3>
+            <p>Pengelolaan anggaran, administrasi pembayaran, pertanggungjawaban, dan pelaporan keuangan.</p>
+          </article>
+
+          <article class="duty reveal">
+            <div class="duty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Administrasi Umum</h3>
+            <p>Dukungan tata usaha, persuratan, layanan kantor, arsip, dan kebutuhan operasional harian.</p>
+          </article>
+
+          <article class="duty reveal">
+            <div class="duty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Logistik</h3>
+            <p>Perencanaan, pengadaan, penyimpanan, dan distribusi logistik sesuai prosedur yang berlaku.</p>
+          </article>
+
+          <article class="duty reveal">
+            <div class="duty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 5h14v14H5zM9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Aset & Inventaris</h3>
+            <p>Pencatatan, pemanfaatan, pemeliharaan, dan pengamanan barang milik negara atau inventaris kantor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontak">
+    <div class="footer-inner">
+      <div>
+        <strong>Subbagian Keuangan, Umum, dan Logistik</strong>
+        <p>Sekretariat KPU Kabupaten Ogan Komering Ilir</p>
+        <p>Alamat: Jl. Letnan Marzuki Jahri, Kayuagung, Kabupaten Ogan Komering Ilir, Sumatera Selatan 30616</p>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="year"></span> Sekretariat KPU Kabupaten OKI. Created By Idham Atta Amrullah.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
